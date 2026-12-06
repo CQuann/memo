@@ -40,6 +40,20 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
+      - name: Enable KVM for the Android emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run Room tests on Android
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 30
+          arch: x86_64
+          script: ./android/gradlew --no-daemon -p android :app:connectedDebugAndroidTest
+      - name: Show exported Room schema
+        run: cat android/app/schemas/app.memo.android.data.MemoDatabase/1.json
+
   server:
     name: Server smoke test
     runs-on: ubuntu-24.04
