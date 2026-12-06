@@ -18,12 +18,12 @@
 
 ### Android
 
-Нужны JDK 17, Gradle 8.13, Android SDK Platform 36 и Build Tools 35.0.0. В Android Studio открой папку `android/` как Gradle-проект, укажи локальный Gradle 8.13 и выбери телефон или эмулятор. Минимальная версия устройства — Android 8.0 (API 26).
+Нужны JDK 17 или 21, Android SDK Platform 36 и Build Tools 35.0.0. В Android Studio открой папку `android/` и выбери телефон или эмулятор. Gradle Wrapper загрузит Gradle 8.13 и проверит контрольную сумму. Минимальная версия устройства — Android 8.0 (API 26).
 
 Из корня репозитория можно собрать APK и запустить lint.
 
 ```powershell
-gradle -p android :app:assembleDebug :app:lintDebug
+.\android\gradlew.bat -p android :app:assembleDebug :app:lintDebug
 ```
 
 Файл сборки появится по пути `android/app/build/outputs/apk/debug/app-debug.apk`.
