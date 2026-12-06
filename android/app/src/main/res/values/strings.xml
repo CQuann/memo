@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Memo</string>
-    <string name="empty_timeline">Здесь появятся твои записи</string>
+    <string name="empty_timeline">Лента пока пуста</string>
+    <string name="empty_timeline_hint">Нажми «+», чтобы добавить первую запись.</string>
+    <string name="new_entry">Новая запись</string>
+    <string name="entry_text">Что произошло?</string>
+    <string name="save_entry">Сохранить</string>
+    <string name="saving_entry">Сохраняю…</string>
+    <string name="cancel_entry">Отмена</string>
+    <string name="entry_save_failed">Не удалось сохранить запись. Попробуй ещё раз.</string>
+    <string name="timeline_unavailable">Не удалось открыть ленту. Попробуй перезапустить Memo.</string>
 </resources>
